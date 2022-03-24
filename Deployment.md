@@ -1,8 +1,12 @@
 The deployment is not yet finally updated!
 
-The following steps are tested on Windows 10 using Visual Studio 2019 and Unity 2019.4. 
+The following steps are tested on Windows 10 using Visual Studio 2019 and Unity 2019.4. The script assumes two environment variables to be set:
+1. MOSIM_MSBUILD: The path to your Visual Studio MSBUILD script
+2. MOSIM_UNITY: The path to your Unity 2019.4 executable
 
-To setup the complete set of repositories on your local machine and to deploy the MOSIM framework, please follow the steps below: 
+If you do not want to deploy Unity, run the individual deploy scripts in Repos/MOSIM-CSharp and Repos/MOSIM-Python. 
+
+To Setup the complete set of repositories on your local machine and to deploy the MOSIM framework, please follow the steps below: 
 
 1. Ensure prerequisites (including Meta)
 2. Clone meta-repository. ssh is recommended, but https should work as well. 
