@@ -1,5 +1,7 @@
 The deployment is not yet finally updated!
 
+The following steps are tested on Windows 10 using Visual Studio 2019 and Unity 2019.4. 
+
 To setup the complete set of repositories on your local machine and to deploy the MOSIM framework, please follow the steps below: 
 
 1. Ensure prerequisites (including Meta)
