@@ -17,16 +17,9 @@ meta git clone git@github.com:dfki-asr/MOSIM.git
 ```Console
 meta git checkout feature/InitialSetup
 ```
-4. Update Submodules, e.g. using the git-submodules-update script
-```Console
-Deployment\git-submodules-update.bat
-``` 
-5. Deploy Framework from cmd
-```Console
-REM Deployment\deploy.bat <path_to_deployment_folder>
-REM for example: 
-Deployment\deploy.bat ..\Build
-```
+4. Adjust the variables in Deployment/DefaultVariables.bat to your system paths.
+5. Initialize the framework by running Deployment/Initialize.bat either from the explorer or cmd. Powershell is not supported!
+6. Deploy the framework by running Deployment/deploy.bat either from the explorer or cmd. Powershell is not supported!
 
 Afterwards, the script will generate a new Environment and setup all required folders. 
 
