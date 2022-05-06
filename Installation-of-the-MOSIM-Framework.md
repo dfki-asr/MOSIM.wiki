@@ -21,7 +21,9 @@ In order to be able to deploy the framework, you need to have the following soft
 * git
 * meta git
 * Microsoft Visual Studio
-* Unity Version 2019.18.1f
+* Unity Version 2019.xx
+
+The exact version of Unity should not matter, as long as the MMUs and Adapter are compiled using the same version. E.g. if the Adapter is compiled using 2019.24.1f but the MMUs are compiled with 2019.42.3f, the adapter would not be able to load the MMU. 
 
 In order to compile the framework and compile all components (Launcher, MMUs, Adapters, Services) from scratch, we recommend cloning the MOSIM meta git using for example
 ```console
