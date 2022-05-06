@@ -44,6 +44,9 @@ To deploy the MOSIM framework, please run ```MOSIM/Deployment/deploy.bat```.
 
 All of the deploy scripts require the CMD command prompt and do not work with Windows Powershell. 
 
+**Due to a bug, the standalone Co-Simulation is preventing a correct startup when running in parallel with the Unity (internal) Co-Simulation. Hence, it is recommended to remove the CoSimulationStandalone in the Services Folder in the deployed environment.**
+
+
 ### Partial Deployment
 There are several ways to deploy only parts of the project. By running the central `deploy.bat` script with a parameter ```-m [Language]```, individual sub-repositories can be deployed. In addition, each of the MOSIM repositories has its own deployment procedure with additional settings. 
 
