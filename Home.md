@@ -6,3 +6,8 @@ The MOSIM Framework is an open modular framework for efficient and interactive s
 
 For more information on the MOSIM project, please visit the [project page](https://mosim.eu). 
 
+# Installing the precomompiled framework
+https://github.com/mercedes-benz/MOSIM_Core/wiki/InstallPrecompiled
+
+# Components of the Framework
+https://github.com/mercedes-benz/MOSIM_Core/wiki/Components-of-the-Framework
