@@ -9,5 +9,5 @@ For more information on the MOSIM project, please visit the [project page](https
 # Installing the precomompiled framework
 https://github.com/mercedes-benz/MOSIM_Core/wiki/InstallPrecompiled
 
-# Components of the Framework
-https://github.com/mercedes-benz/MOSIM_Core/wiki/Components-of-the-Framework
+# RPCs with apache thrift
+https://github.com/mercedes-benz/MOSIM_Core/wiki/RPCs-with-Apache-Thrift
