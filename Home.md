@@ -11,7 +11,7 @@ For a quick start, we recommend downloading the precompiled framework for window
 
 Please follow the steps in the documentation article "[Installation of the pre-compiled Framework](https://github.com/dfki-asr/MOSIM/wiki/Deployment-and-Integration#installation-of-the-pre-compiled-framework)" to install the MOSIM launcher, an initial set of services and MMUs. After downloading, ensure that all Dlls can be executed and enable the firewall exceptions using the provided "enableFirewall.exe" script.
 
-After successfully starting the launcher, the MOSIM framework installation is complete. In order to visualize motion, however, a target engine project is required. We recommend starting with the provided example project, which is provided as part of the [MOSIM-Unity Github Project](https://github.com/dfki-asr/MOSIM-Unity/tree/master/Demos/SimpleUnityDemo)
+After successfully starting the launcher, the MOSIM framework installation is complete. In order to visualize motion, however, a target engine project is required. We recommend starting with the provided example project, which is provided as part of the [MOSIM-Unity Github Project](https://github.com/dfki-asr/MOSIM-Unity/tree/master/Demos/SimpleUnityDemo). After downloading the Unity project, you can start it from the Unity-Hub or any other Unity Editor (2019). Please consider the Readme file of the Unity Demo project for more information. 
 
 
 <!--
