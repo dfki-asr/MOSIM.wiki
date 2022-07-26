@@ -4,13 +4,13 @@
 
 If you want to develop MMUs, you need to prepare your system with a few tools and components. In general, you require the following three components
 
-1. **Existing MMI Environment**: The MMI Environment is required to execute the MMU and integrate it into the framework. For an easy setup, please consider using the [precompiled environment](https://github.com/Daimler/mosim_core/wiki/InstallPrecompiled)
-2. **Target Engine (Unity)**: A target engine is required to trigger the execution and visualize the result. You can find an example Unity target engine project in the [Github Demo Repository](https://github.com/Daimler/MOSIM_Demos) and more information the [documentation](https://github.com/Daimler/mosim_core/wiki/IntegratingFramework)
+1. **Existing MMI Environment**: The MMI Environment is required to execute the MMU and integrate it into the framework. For an easy setup, please consider using the [precompiled environment](https://github.com/dfki-asr/MOSIM/wiki/Deployment-and-Integration#installation-of-the-pre-compiled-framework)
+2. **Target Engine (Unity)**: A target engine is required to trigger the execution and visualize the result. You can find an example Unity target engine project in the [Github Demo Repository](https://github.com/dfki-asr/MOSIM-Unity/tree/master/Demos/SimpleUnityDemo) and more information the [documentation](https://github.com/dfki-asr/MOSIM/wiki/Deployment-and-Integration#integration-in-target-engines)
 3. **MMU Development Tools**: Depending on the programming language you are using, different tools are provided, which help for MMU Development. 
 
-If you get started with the MOSIM Framework, we do recommend starting with the Unity Demo repository. Here, we provide several example scenes, e.g. the [SingleMMUs Scene](https://github.com/Daimler/MOSIM_Demos/tree/master/Unity/Assets/MMI/Scenes/SingleMMUs) located in `Assets/MMI/Scenes/SingleMMUs`, which is perfectly suited for MMU development and testing. 
+If you get started with the MOSIM Framework, we do recommend starting with the Unity Demo repository. Here, we provide several example scenes, e.g. the [SingleMMUs Scene](https://github.com/dfki-asr/MOSIM-Unity/tree/master/Demos/SimpleUnityDemo/Assets/MMI/Scenes/SingleMMUs) located in `Assets/MMI/Scenes/SingleMMUs`, which is perfectly suited for MMU development and testing. 
 
-In order to invoke an MMU, a `MInstruction` must be created inside the target engine and sent to the co-simulator. The co-simulator will activate and interact with the MMU depending on the instructions. For example, we can create an instruction to wave at a goal object with the following code inside of a [Avatar Behavior Component](https://github.com/Daimler/MOSIM_Demos/blob/master/Unity/Assets/MMI/Scenes/SingleMMUs/TestSingleMMU.cs). 
+In order to invoke an MMU, a `MInstruction` must be created inside the target engine and sent to the co-simulator. The co-simulator will activate and interact with the MMU depending on the instructions. For example, we can create an instruction to wave at a goal object with the following code inside of a [Avatar Behavior Component](https://github.com/dfki-asr/MOSIM-Unity/blob/master/Demos/SimpleUnityDemo/Assets/MMI/Scenes/SingleMMUs/TestSingleMMU.cs). 
 
 ```cs
 
@@ -28,15 +28,15 @@ this.CoSimulator.AssignInstruction(waveObject, new MSimulationState() { Initial 
 
 ```
 
-For more information on how to use the MMI framework inside a Unity target engine, please consider reading the documentation on [Integrating the MOSIM Framework to Unity](https://github.com/Daimler/mosim_core/wiki/IntegratingFramework). 
+For more information on how to use the MMI framework inside a Unity target engine, please consider reading the documentation on [Integrating the MOSIM Framework to Unity](https://github.com/dfki-asr/MOSIM/wiki/Deployment-and-Integration#integration-in-target-engines). 
 
 ## MMU Development in Unity
 
-For MMU development in Unity, we do recommend using the MMU Generator, which currently is provided in a stable release for Unity 2018.4.1.f1. To develop MMUs in Unity, you require an installation of Unity 2018.4.1.f1 and Visual Studio. If you want to utilize the MMU Generator in its released form, first create an empty 3D Project and integrate the MMU Generator. For more information on the MMU Generator, please consider [its documentation](https://github.com/Daimler/MOSIM_Tools/wiki/MMU-Generator). 
+For MMU development in Unity, we do recommend using the MMU Generator, which currently is provided in a stable release for Unity 2018.4.1.f1. To develop MMUs in Unity, you require an installation of Unity 2018.4.1.f1 and Visual Studio. If you want to utilize the MMU Generator in its released form, first create an empty 3D Project and integrate the MMU Generator. For more information on the MMU Generator, please consider [its documentation](https://github.com/dfki-asr/MOSIM/wiki/MMU-Development#mmu-generator-in-unity). 
 
 In order to create more complex MMUs, you can use the Unity Animation Controller. For more information on how to use the animation controller, please consider reading our [Introduction to Unity Animators](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators). 
 
-Unity MMUs with a working animator have to be integrated to the MOSIM Framework. For more information about the integration, please check our documentation on [MMUs in Unity](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-Unity). 
+Unity MMUs with a working animator have to be integrated to the MOSIM Framework. For more information about the integration, please check our documentation on [MMUs in Unity](https://github.com/dfki-asr/MOSIM/wiki/MMU-Development#mmus-in-unity). 
 
 
 ## MMU Development in native C#
@@ -58,14 +58,14 @@ There are two options for installing the MMU Generator. One is to clone the tool
 
 ### Cloning the Repository
 
-Use a git client to clone the repository or download it from the <a href="https://www.github.com/Daimler/MOSIM_Tools">Github page</a>. Open the Unity Hub and add the Unity Project (aka the folder "MMUGenerator") from the repository. 
+Use a git client to clone the repository or download it from the [Github page](https://github.com/dfki-asr/MMU-Generator). Open the Unity Hub and add the Unity Project (aka the folder "MMUGenerator") from the repository. 
 
 
 ![image](uploads/MMUGenerator/AddProjectUnity.png)
 
 ### Including the Unity Package
 
-Create or open a new Unity project with version 2018.4.1f1. Download the released <a href="./uploads/MMUGenerator/Software/MMUGeneratorPackage.unitypackage">Unity Package</a>. Once the Unity project was loaded, open the import dialog from the menu in "Assets" - "Import Package" - "Custom Package". Afterwards, select the downloaded package and import all Assets. 
+Create or open a new Unity project with version 2018.4.1f1. Download the released [Unity Package](uploads/MMUGenerator/Software/MMUGeneratorPackage.unitypackage). Once the Unity project was loaded, open the import dialog from the menu in "Assets" - "Import Package" - "Custom Package". Afterwards, select the downloaded package and import all Assets. 
 
 ![image](uploads/MMUGenerator/ImportPackage.png)´
 
@@ -100,7 +100,7 @@ Please enter the MMU information in the Setup MMU dialog. The name is used to ge
 
 ![image](uploads/MMUGenerator/MMU_Creator_MoCapSelection.png)
 
-After the animation was imported, it will be displayed on the reference character. A new folder with the MMU content will be created. In addition, a simple Animator graph will be created to replay the motion-capture animations. If the FBX file contained more than a single animation, the specific animation can be replaced in the Animator. The source code required to run the MMU will be included in the Scrips folder and can be adapted before exporting, as well. For more information about MMU development in Unity, please consider the respective Wiki article on [MMU Development in Unity](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-Unity). 
+After the animation was imported, it will be displayed on the reference character. A new folder with the MMU content will be created. In addition, a simple Animator graph will be created to replay the motion-capture animations. If the FBX file contained more than a single animation, the specific animation can be replaced in the Animator. The source code required to run the MMU will be included in the Scrips folder and can be adapted before exporting, as well. For more information about MMU development in Unity, please consider the respective Wiki article on [MMU Development in Unity](https://github.com/dfki-asr/MOSIM/wiki/MMU-Development#mmus-in-unity). 
 
 ![image](uploads/MMUGenerator/MMU_Creator_MoCap_Overview.png)
 
@@ -120,14 +120,14 @@ Please enter the MMU information in the Setup MMU dialog. The name is used to ge
 
 After pressing the Setup button, a new folder for the MMU (in this example named `ComplexWave`) will be created. The folder contains the reference character, a description file and a script in the name of the MMU (in this example named `ComplexWave.cs`). The reference avatar will be added to the scene and should contain the MMU script as a component. 
 
-The MMU Script will not be complete and must be finished, before testing and/or exporting the MMU, as it is not functional as is. For more information about MMU development in Unity, please consider the respective Wiki article on [MMU Development in Unity](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-Unity). 
+The MMU Script will not be complete and must be finished, before testing and/or exporting the MMU, as it is not functional as is. For more information about MMU development in Unity, please consider the respective Wiki article on [MMU Development in Unity](https://github.com/dfki-asr/MOSIM/wiki/MMU-Development#mmus-in-unity). 
 
 ### Testing a MMU
 
 In order to test a MMU, three components are required: 
 
-1. there has to be a running version of the MMI Environment installed and started (see [Core Documentation](https://github.com/Daimler/MOSIM_Core/wiki/New-Home)). 
-2. there has to be a target engine running that is using the MMU / motion type (see [Core Documentation](https://github.com/Daimler/MOSIM_Core/wiki/New-Home)). 
+1. there has to be a running version of the MMI Environment installed and started (see [Core Documentation](https://github.com/dfki-asr/MOSIM/wiki/Deployment-and-Integration#installation-of-the-mosim-framework)). 
+2. there has to be a target engine running that is using the MMU / motion type (see [Core Documentation](https://github.com/dfki-asr/MOSIM/wiki/Deployment-and-Integration#integration-in-target-engines)). 
 3. there has to be an executable implementation of the MMU linked to an Adapter
 
 To link your implementation to an adapter inside the MMU Generator, simply add the MMU Adapter component to the avatar. Inside the component, the system specifics for the MMI Framework can be adapted (e.g. port and IP address, if required). 
@@ -171,7 +171,7 @@ This is a known bug, which can be solved by restarting the MMU Generator.
 In order to integrate an existing Unity animation controller to MOSIM, we have to create a custom MMU script. Ideally, this can be done by using the MMU Generator. After a new MMU was created, there should be a folder containing the MMU script as well as a reference character. At the current point, we do recommend utilizing the reference avatar, but replacing it with a custom character is possible. The generated MMU script contains a custom, but empty MMU script. In the following, we will describe the functions individually. Afterwards, an example implementation using the Waving MMU is described. 
 
 ### MMU Functions
-The following MMU functions must be implemented. The MMU Interface is defined in the [MMU thrift file](https://github.com/Daimler/MOSIM_Core/blob/master/Framework/LanguageSupport/thrift/mmi/mmu.thrift).
+The following MMU functions must be implemented. The MMU Interface is defined in the [MMU thrift file](https://github.com/dfki-asr/MOSIM/blob/master/Framework-Definition/mmu.thrift).
 #### Initialize
 _Parameters_: `MAvatarDescription avatarDescription; Map<string, string> properties`
 
@@ -192,7 +192,7 @@ _Parameters_: `double time; MSimulationState simulationState`
 
 _Returns_: `MSimulationResult`
 
-DoStep is the central method to simulate poses. It is compatible to the Update function of the Unity game engine and performs a single simulation step for the amount of time in seconds as provided. The simulationState contains the current and initial posture, as well as all active constraints. In this method, the MMU is supposed to calculate the next pose after `time` elapsed seconds to the previous pose. The previous frames merged posture is contained in simulationState.Initial. The resulting posture should be returned with the simulation result. In this result, you can as well return events, depending on the current state of the simulation. The most important constraint is the "end" constraint, denoting the end of simulation for this MMU, e.g. when the goal is reached. For all constraints, please consider [the MMI.thrift file](https://github.com/Daimler/MOSIM_Core/blob/562e43c36da24f6bf4c37a37bd8c4cba7744a43a/Framework/LanguageSupport/thrift/mmi/mmi.thrift#L23). 
+DoStep is the central method to simulate poses. It is compatible to the Update function of the Unity game engine and performs a single simulation step for the amount of time in seconds as provided. The simulationState contains the current and initial posture, as well as all active constraints. In this method, the MMU is supposed to calculate the next pose after `time` elapsed seconds to the previous pose. The previous frames merged posture is contained in simulationState.Initial. The resulting posture should be returned with the simulation result. In this result, you can as well return events, depending on the current state of the simulation. The most important constraint is the "end" constraint, denoting the end of simulation for this MMU, e.g. when the goal is reached. For all constraints, please consider [the MMI.thrift file](https://github.com/dfki-asr/MOSIM/blob/master/Framework-Definition/mmi.thrift#L23). 
 
 #### MSimulationState
 The MSimulationState contains two avatar definitions. 
@@ -377,7 +377,7 @@ public override MSimulationResult DoStep(double time, MSimulationState state)
 The end-condition (`this.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle")`) can only be used, if the transition time inside the animator from the Idle state is set to 0 and the "Has Exit Time" toggle is not set. For more information, please consult the **[Documentation on Animator Development](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators#creating-an-animation-controller-and-blend-tree)**.
 
 #### Testing the MMU
-With this change, we have prepared the animation code. Inside the Unity editor, we want to ensure, that the "waving" animation controller is assigned to the animation component of the scene avatar and that the WaveMMU component is already set up. In addition, we can use the "MMUAdapter" component to debug our MMU directly within the MMU Generator (For more information check the **[MMU Generator Documentation](https://github.com/Daimler/MOSIM_Tools/wiki/MMU-Generator#testing-a-mmu)**. After the MMUAdapter is added and set up, we can run the "MMU Generator" project and it should connect to the launcher (provided, it is started). In addition, we now should set up a target-engine project to call the wave mmu. For this purpose, we do recommend using the [Demo Project](https://github.com/Daimler/MOSIM_Demos) and more specifically, the [Single MMUs Scene](https://github.com/Daimler/MOSIM_Demos/tree/master/Unity/Assets/MMI/Scenes/SingleMMUs). Inside the scene script behavior, we can change one of the buttons to call our wave with the following code. It assumes, that there is a scene object setup with a MMISceneObject component attached, which is called "WaveObject". You can, however, utilize any MMISceneObject within the scene for this purpose. Alternatively, a MGeometryConstraint could have been generated with a hard-coded world position. 
+With this change, we have prepared the animation code. Inside the Unity editor, we want to ensure, that the "waving" animation controller is assigned to the animation component of the scene avatar and that the WaveMMU component is already set up. In addition, we can use the "MMUAdapter" component to debug our MMU directly within the MMU Generator (For more information check the **[MMU Generator Documentation](https://github.com/dfki-asr/MOSIM/wiki/MMU-Development#testing-the-mmu)**. After the MMUAdapter is added and set up, we can run the "MMU Generator" project and it should connect to the launcher (provided, it is started). In addition, we now should set up a target-engine project to call the wave mmu. For this purpose, we do recommend using the [Demo Project](https://github.com/dfki-asr/MOSIM-Unity/tree/master/Demos/SimpleUnityDemo) and more specifically, the [Single MMUs Scene](https://github.com/dfki-asr/MOSIM-Unity/tree/master/Demos/SimpleUnityDemo/Assets/MMI/Scenes/SingleMMUs). Inside the scene script behavior, we can change one of the buttons to call our wave with the following code. It assumes, that there is a scene object setup with a MMISceneObject component attached, which is called "WaveObject". You can, however, utilize any MMISceneObject within the scene for this purpose. Alternatively, a MGeometryConstraint could have been generated with a hard-coded world position. 
 
 ```cs
 
@@ -567,14 +567,14 @@ The complete source code using transition blending and partial motion informatio
 
 In order to integrate an existing motion synthesis approach in Python to the MOSIM framework, you require an MMU wrapper implementing the MotionModelInterface. In order to send and receive information, the MOSIM datatypes as defined in thrift have to be utilized. To use the MMU, an example behavior must be defined in the target engine. To utilize the retargeting service, you require a retargeting configuration, to initialize the service. 
 
-Unlike the CSharp-based MMUs, there are no dlls to integrate. However, we recommend utilizing the MMIPython and MMIStandard pip libraries from the core repository in [`Framework/LanguageSupport/python/`](https://github.com/Daimler/MOSIM_Core/tree/develop/Framework/LanguageSupport/python). Unlike the csharp- and unity-based MMUs, the adapter will not search in the file system to load mmus. As different MMUs from different providers will have separate python environments, the MMUs should instantiate their own Adapter. Using the `PythonAdapter.start_adapter` function, allows to easily start an adapter for a number of MMUs. 
+Unlike the CSharp-based MMUs, there are no dlls to integrate. However, we recommend utilizing the MMIPython pip libraries from the [core repository](https://github.com/dfki-asr/MMIPython-Core). Unlike the csharp- and unity-based MMUs, the adapter will not search in the file system to load mmus. As different MMUs from different providers will have separate python environments, the MMUs should instantiate their own Adapter. Using the `PythonAdapter.start_adapter` function, allows to easily start an adapter for a number of MMUs.
 
 For distributing MMUs written in python, please do not forget to provide your own Python environment with all required packages. 
 
-We provide an example MMU for streaming BVH file content to the MOSIM Framework in the repository under **[BasicMMUs/Python-MMUs/ExampleBVH/](https://github.com/Daimler/MOSIM_Core/tree/develop/BasicMMus/Python-MMUs/ExampleBVH)**
+We provide an example MMU for streaming BVH file content to the MOSIM Framework in the [MOSIM-Python](https://github.com/dfki-asr/MOSIM-Python) repository under **[MMUs/ExampleBVH/](https://github.com/dfki-asr/MOSIM-Python/tree/master/MMUs/ExampleBVH)**
 
 ### MMU Functions
-The following MMU functions must be implemented. The MMU Interface is defined in the [MMU thrift file](https://github.com/Daimler/MOSIM_Core/blob/master/Framework/LanguageSupport/thrift/mmi/mmu.thrift).
+The following MMU functions must be implemented. The MMU Interface is defined in the [MMU thrift file](https://github.com/dfki-asr/MOSIM/blob/master/Framework-Definition/mmu.thrift).
 #### Initialize
 _Parameters_: `MAvatarDescription avatarDescription; Map<string, string> properties`
 
@@ -595,7 +595,7 @@ _Parameters_: `double time; MSimulationState simulationState`
 
 _Returns_: `MSimulationResult`
 
-DoStep is the central method to simulate poses. It is compatible to the Update function of the Unity game engine and performs a single simulation step for the amount of time in seconds as provided. The simulationState contains the current and initial posture, as well as all active constraints. In this method, the MMU is supposed to calculate the next pose after `time` elapsed seconds to the previous pose. The previous frames merged posture is contained in simulationState.Initial. The resulting posture should be returned with the simulation result. In this result, you can as well return events, depending on the current state of the simulation. The most important constraint is the "end" constraint, denoting the end of simulation for this MMU, e.g. when the goal is reached. For all constraints, please consider **[the MMI.thrift file](https://github.com/Daimler/MOSIM_Core/blob/562e43c36da24f6bf4c37a37bd8c4cba7744a43a/Framework/LanguageSupport/thrift/mmi/mmi.thrift#L23)**. 
+DoStep is the central method to simulate poses. It is compatible to the Update function of the Unity game engine and performs a single simulation step for the amount of time in seconds as provided. The simulationState contains the current and initial posture, as well as all active constraints. In this method, the MMU is supposed to calculate the next pose after `time` elapsed seconds to the previous pose. The previous frames merged posture is contained in simulationState.Initial. The resulting posture should be returned with the simulation result. In this result, you can as well return events, depending on the current state of the simulation. The most important constraint is the "end" constraint, denoting the end of simulation for this MMU, e.g. when the goal is reached. For all constraints, please consider **[the MMI.thrift file](https://github.com/dfki-asr/MOSIM/blob/master/Framework-Definition/mmi.thrift#L23)**. 
 
 #### MSimulationState
 The MSimulationState contains two avatar definitions. 
