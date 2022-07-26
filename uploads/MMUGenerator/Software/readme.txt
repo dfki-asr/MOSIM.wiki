@@ -1,0 +1,1 @@
+This MMU Generator Package was created by Janis Sprenger in 06.02.2021 based on the current status of the MMU Generator in the MOSIM_Tools repository. Tests showed, that it was only working on Unity 2018.4.1f1. 
