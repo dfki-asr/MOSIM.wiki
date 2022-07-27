@@ -158,14 +158,14 @@ Please check, whether the MMU name qualifies for a class name, or whether it con
 
 After restarting the target engine, the MMUs are not loading anymore and the MMU Adapter throws the error
 
-### MMU works when tested in the Unity Editor but does not work when exported and deployed
-Please check if you assign the proper animator controller to the animator in the MMU **prefab**, before you export the MMU.
-
 ```
 ArgumentException: An item with the same key has already been added. Key: 1
 ```
 
 This is a known bug, which can be solved by restarting the MMU Generator. 
+
+### MMU works when tested in the Unity Editor but does not work when exported and deployed
+Please check if you assign the proper animator controller to the animator in the MMU **prefab**, before you export the MMU.
 
 # MMUs in Unity
 
