@@ -34,7 +34,7 @@ For more information on how to use the MMI framework inside a Unity target engin
 
 For MMU development in Unity, we do recommend using the MMU Generator, which currently is provided in a stable release for Unity 2018.4.1.f1. To develop MMUs in Unity, you require an installation of Unity 2018.4.1.f1 and Visual Studio. If you want to utilize the MMU Generator in its released form, first create an empty 3D Project and integrate the MMU Generator. For more information on the MMU Generator, please consider [its documentation](https://github.com/dfki-asr/MOSIM/wiki/MMU-Development#mmu-generator-in-unity). 
 
-In order to create more complex MMUs, you can use the Unity Animation Controller. For more information on how to use the animation controller, please consider reading our [Introduction to Unity Animators](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators). 
+In order to create more complex MMUs, you can use the Unity Animation Controller. For more information on how to use the animation controller, please consider reading our [Introduction to Unity Animators](#introduction-to-unity-animators). 
 
 Unity MMUs with a working animator have to be integrated to the MOSIM Framework. For more information about the integration, please check our documentation on [MMUs in Unity](https://github.com/dfki-asr/MOSIM/wiki/MMU-Development#mmus-in-unity). 
 
@@ -108,7 +108,7 @@ After the animation was imported, it will be displayed on the reference characte
 
 It is possible to use the MMU Generator in order to integrate a more complex animator into the MOSIM Framework. In this example, we assume that the Unity animator was already set up and the blend trees can be controlled in a meaningful manner, for example blending different wave animations together to wave in a particular direction. 
 
-For more information on Unity Animation Controllers, please consult our **[Introduction to Unity Animators](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators)**. 
+For more information on Unity Animation Controllers, please consult our [Introduction to Unity Animators](#introduction-to-unity-animators). 
 
 Inside the Unity project which includes the MMU Generator, the MMU creation process can be started from the MMI - Menu ("MMI" -> "MMU Creator", see above). If the default scene was not yet opened, the dialogue will first ask to open it. Click on "Open default scene", if required. 
 
@@ -192,7 +192,7 @@ _Parameters_: `double time; MSimulationState simulationState`
 
 _Returns_: `MSimulationResult`
 
-DoStep is the central method to simulate poses. It is compatible to the Update function of the Unity game engine and performs a single simulation step for the amount of time in seconds as provided. The simulationState contains the current and initial posture, as well as all active constraints. In this method, the MMU is supposed to calculate the next pose after `time` elapsed seconds to the previous pose. The previous frames merged posture is contained in simulationState.Initial. The resulting posture should be returned with the simulation result. In this result, you can as well return events, depending on the current state of the simulation. The most important constraint is the "end" constraint, denoting the end of simulation for this MMU, e.g. when the goal is reached. For all constraints, please consider [the MMI.thrift file](https://github.com/dfki-asr/MOSIM/blob/master/Framework-Definition/mmi.thrift#L23). 
+DoStep is the central method to simulate poses. It is compatible to the Update function of the Unity game engine and performs a single simulation step for the amount of time in seconds as provided. The simulationState contains the current and initial posture, as well as all active constraints. In this method, the MMU is supposed to calculate the next pose after `time` elapsed seconds to the previous pose. The previous frames merged posture is contained in simulationState.Initial. The resulting posture should be returned with the simulation result. In this result, you can as well return events, depending on the current state of the simulation. The most important constraint is the "end" constraint, denoting the end of simulation for this MMU, e.g. when the goal is reached. For all constraints, please consider the [MMI.thrift file](https://github.com/dfki-asr/MOSIM/blob/master/Framework-Definition/mmi.thrift#L23). 
 
 #### MSimulationState
 The MSimulationState contains two avatar definitions. 
@@ -211,11 +211,11 @@ The MSimulationState contains two avatar definitions.
 
 ### Example MMU: Waving
 
-Please remember, that creating a new MMU can remove the old status, hence back up your progress regularly. In addition, the MMU Generator currently does not support a persistent state. Hence, after every restart, the whole MMU generation process has to be repeated from the start. We provide the source code of the WaveMMU as well as all of the assets as a **[Unity Package](uploads/UnityPackages/WaveMMU.unitypackage)**. If you want to utilize the MMU Generator to export this MMU, please be aware, that you have to start a new MMU Generation process and copy the source code manually to be able to export the MMU later on. 
+Please remember, that creating a new MMU can remove the old status, hence back up your progress regularly. In addition, the MMU Generator currently does not support a persistent state. Hence, after every restart, the whole MMU generation process has to be repeated from the start. We provide the source code of the WaveMMU as well as all of the assets as a [Unity Package](uploads/UnityPackages/WaveMMU.unitypackage). If you want to utilize the MMU Generator to export this MMU, please be aware, that you have to start a new MMU Generation process and copy the source code manually to be able to export the MMU later on. 
 
-In addition, you can download the **[Simple Wave MMU script](uploads/UnityMMUs/WaveMMU_simple.cs)**, containing the complete source code described below. 
+In addition, you can download the [Simple Wave MMU script](uploads/UnityMMUs/WaveMMU_simple.cs), containing the complete source code described below. 
 
-For the Waving MMU, we created a new MMU called "WaveMMU", without providing a motion capture recording. As a result, a new folder named WaveMMU was created in the asset library, containing a WaveMMU-prefab and a WaveMMU-script. The script is not usable at the start, e.g. because the AssignInstruction method throws an error by default. In addition, the default avatar in the scene should contain a component for this WaveMMU-script and an animator component. For the description on how the animations and the animator are created, please check [the previous section](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators) of our documentation. 
+For the Waving MMU, we created a new MMU called "WaveMMU", without providing a motion capture recording. As a result, a new folder named WaveMMU was created in the asset library, containing a WaveMMU-prefab and a WaveMMU-script. The script is not usable at the start, e.g. because the AssignInstruction method throws an error by default. In addition, the default avatar in the scene should contain a component for this WaveMMU-script and an animator component. For the description on how the animations and the animator are created, please check the section ["Introduction to Unity Animators"](#introduction-to-unity-animators) of our documentation. 
 
 <img alt="Creation Process Start" src="uploads/UnityMMUs/CreationProcess.png" width="50%" />
 
@@ -310,7 +310,7 @@ If there is no constraint provided, we search for a scene object via the scene a
 
 ```
 
-Still inside the `AssignInstruction` method, we want to prepare the animator to start playing the animation in the next DoStep call. As the MMU itself is running in a separate thread, all Unity related code has to be executed on the main thread. In order to facilitate this parallelism, the base mmu class provides an `ExecuteOnMainThread` method, which can be provided some additional code. For this example, we first assign the current animation state and compute the blending weight as described in the [last chapter](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators). In addition, we update the animator by a very small section, to initialize the animation and force the current animation state to not be in "Idle". 
+Still inside the `AssignInstruction` method, we want to prepare the animator to start playing the animation in the next DoStep call. As the MMU itself is running in a separate thread, all Unity related code has to be executed on the main thread. In order to facilitate this parallelism, the base mmu class provides an `ExecuteOnMainThread` method, which can be provided some additional code. For this example, we first assign the current animation state and compute the blending weight as described in the section ["Introduction to Unity Animators"](#introduction-to-unity-animators). In addition, we update the animator by a very small section, to initialize the animation and force the current animation state to not be in "Idle". 
 
 ```cs
 
@@ -374,7 +374,7 @@ public override MSimulationResult DoStep(double time, MSimulationState state)
 
 ```
 
-The end-condition (`this.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle")`) can only be used, if the transition time inside the animator from the Idle state is set to 0 and the "Has Exit Time" toggle is not set. For more information, please consult the **[Documentation on Animator Development](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators#creating-an-animation-controller-and-blend-tree)**.
+The end-condition (`this.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle")`) can only be used, if the transition time inside the animator from the Idle state is set to 0 and the "Has Exit Time" toggle is not set. For more information, please consult the [documentation on Animator Development](#creating-an-animation-controller-and-blend-tree).
 
 #### Testing the MMU
 With this change, we have prepared the animation code. Inside the Unity editor, we want to ensure, that the "waving" animation controller is assigned to the animation component of the scene avatar and that the WaveMMU component is already set up. In addition, we can use the "MMUAdapter" component to debug our MMU directly within the MMU Generator (For more information check the **[MMU Generator Documentation](https://github.com/dfki-asr/MOSIM/wiki/MMU-Development#testing-the-mmu)**. After the MMUAdapter is added and set up, we can run the "MMU Generator" project and it should connect to the launcher (provided, it is started). In addition, we now should set up a target-engine project to call the wave mmu. For this purpose, we do recommend using the [Demo Project](https://github.com/dfki-asr/MOSIM-Unity/tree/master/Demos/SimpleUnityDemo) and more specifically, the [Single MMUs Scene](https://github.com/dfki-asr/MOSIM-Unity/tree/master/Demos/SimpleUnityDemo/Assets/MMI/Scenes/SingleMMUs). Inside the scene script behavior, we can change one of the buttons to call our wave with the following code. It assumes, that there is a scene object setup with a MMISceneObject component attached, which is called "WaveObject". You can, however, utilize any MMISceneObject within the scene for this purpose. Alternatively, a MGeometryConstraint could have been generated with a hard-coded world position. 
@@ -561,7 +561,9 @@ Scaling the blending factor with a better ease function, e.g. using a sine funct
 
 The complete source code using transition blending and partial motion information can be downloaded as **[WaveMMU_complete.cs](uploads/UnityMMUs/WaveMMU_complete.cs)**.
 
-# What are Unity Animators? 
+# Introduction to Unity Animators
+
+## What are Unity Animators? 
 
 Unity uses a state-machine allowing to combine different animation clips and blend trees with simple transitions. Using the animator and additional scripting, simple animation clips can be combined to simulate more complex behavior. For example, we can combine three individual clips waving to the front, left, and right in a blend tree and combine them, depending on the goal direction relative to the current forward-facing direction. 
 
@@ -577,17 +579,17 @@ The resulting MMU would be not only able to replay a single motion capture clip 
 
 Unity Animator Controllers are further described in the [Unity Manual](https://docs.unity3d.com/Manual/class-AnimatorController.html)
 
-## Example Unity Animator: Waving
-As an example, we created a Waving MMU, which should wave in the direction of a goal in front of the character. For this purpose, three motion capture clips have been capture, post-processed and exported as FBX files. See [From MoCap to MMU](https://github.com/dfki-asr/MOSIM/wiki/Tutorials#from-mocap-to-mmu) for more information. The example assets for the Unity Animator example can be downloaded as a [Unitypackage](uploads/UnityPackages/ExampleUnityWaving.unitypackage). 
+### Example Unity Animator: Waving
+As an example, we created a Waving MMU, which should wave in the direction of a goal in front of the character. For this purpose, three motion capture clips have been capture, post-processed and exported as FBX files. See the section ["From MoCap to MMU"](https://github.com/dfki-asr/MOSIM/wiki/Tutorials#from-mocap-to-mmu) in tutorial page for more information. The example assets for the Unity Animator example can be downloaded as a [Unity package](uploads/UnityPackages/ExampleUnityWaving.unitypackage). 
 
-### Importing Animations into Unity
+#### Importing Animations into Unity
 In order to import an FBX to Unity, simply drag and drop it from the windows file explorer to the project tab or use the "Assets" - "Import a new Asset" dialogue from the Unity menu. 
 
 After importing, the FBX file will appear as an asset in your Unity project tab. In order for animations to work properly inside the Unity (Mechanim) animation system, please ensure that both, the asset containing the animation and, if used, the asset containing the avatar are set to the humanoid skeleton. For this, select the asset, and select "Humanoid" as the Animation Type. Afterwards, press "Apply". 
 
 <img alt="Humanoid Settings" src="uploads/IntroUnity/HumanoidInspector.png" width="50%" />
 
-In some cases, e.g. when importing animations from Blender, a single FBX file can contain multiple animations. In order to be able to edit the animations, you can extract them from the asset by selecting an animation, and duplicating it by pressing <ctrl>+<d> or selecting "Edit"-"Duplicate" from the menu. It will create a duplication of the animation outside of the asset, which is editable, can be renamed, cutted, or looped. For more information, please consider the Unity documentation on [Animations](https://docs.unity3d.com/Manual/AnimationClips.html). 
+In some cases, e.g. when importing animations from Blender, a single FBX file can contain multiple animations. In order to be able to edit the animations, you can extract them from the asset by selecting an animation, and duplicating it by pressing <ctrl>+<d> or selecting "Edit"-"Duplicate" from the menu. It will create a duplication of the animation outside of the asset, which is editable, can be renamed, cutted, or looped. For more information, please consider the Unity documentation on [animation clips](https://docs.unity3d.com/Manual/AnimationClips.html). 
 
 <img alt="Humanoid Settings" src="uploads/IntroUnity/MultiAnimations.png" width="100%" />
 
@@ -596,7 +598,7 @@ Inside the animation details, looping can be controlled as well.
 
 <img alt="Humanoid Settings" src="uploads/IntroUnity/AnimationSettings.png" width="50%" />
 
-### Creating an Animation Controller and Blend Tree
+#### Creating an Animation Controller and Blend Tree
 As described above, the animation controller is a state-machine allowing to blend and combine different animation clips. In order to create a new animation controller select the "Assets" - "Create" - "Animation Controller" dialogue either from the Unity menu or by right-clicking into the project folder. 
 
 Inside the animation controller, states representing individual animation clips, blend trees, or sub-controllers can be created by right-clicking into the controller graph window. It is possible to add transitions between states by right-clicking on the state and selecting "Make Transition". The inspector displays information about animation states or transitions, depending on the selection in the main window. 
@@ -607,7 +609,7 @@ If an animation clip is configured to be looping, the animation state will be co
 
 <img alt="Transition Details" src="uploads/IntroUnity/TransitionDetails.png" width="50%" />
 
-To enter a blend tree, double-click on the blend tree. To exit a blend tree, select the "Base Layer" on the top of the main animator window. There are multiple blending functions, which are described in the Unity documentation (https://docs.unity3d.com/Manual/class-BlendTree.html). Here, we will only discuss linear one-dimensional blending. The blend tree was set up to play the front-waving animation at a blending factor of 0, the right-waving at a blending factor of -1 and the left-waving at a blending factor of 1. The blending factor (blend wave) should not be set to values larger than 1 or smaller than -1. Values between 0 and 1 will result in a simple linear blending of the poses of the front-waving and left-waving animations for every frame. In order to set the blending thresholds to specific values, the "Automate thresholds" option must be disabled. Inside the blend tree, there are options to reverse and speed up the animation, as well as mirroring the animation from left-to-right and vice versa. The blending factor will not accommodate for time on its own. If the goal is to simulate acceleration (e.g. transitioning from walking to running), please ensure, that the blending factor is changed smoothly. 
+To enter a blend tree, double-click on the blend tree. To exit a blend tree, select the "Base Layer" on the top of the main animator window. There are multiple blending functions, which are described in the Unity documentation on [Blend Trees](https://docs.unity3d.com/Manual/class-BlendTree.html). Here, we will only discuss linear one-dimensional blending. The blend tree was set up to play the front-waving animation at a blending factor of 0, the right-waving at a blending factor of -1 and the left-waving at a blending factor of 1. The blending factor (blend wave) should not be set to values larger than 1 or smaller than -1. Values between 0 and 1 will result in a simple linear blending of the poses of the front-waving and left-waving animations for every frame. In order to set the blending thresholds to specific values, the "Automate thresholds" option must be disabled. Inside the blend tree, there are options to reverse and speed up the animation, as well as mirroring the animation from left-to-right and vice versa. The blending factor will not accommodate for time on its own. If the goal is to simulate acceleration (e.g. transitioning from walking to running), please ensure, that the blending factor is changed smoothly. 
 
 ![Blend Tree](uploads/IntroUnity/BlendTree.png)
 
@@ -615,7 +617,7 @@ To be able to use the animation controller, please ensure that the avatar has an
 
 <img alt="Animator Component" src="uploads/IntroUnity/AnimatorComponent.png" width="50%"/>
 
-### Creating an example script to test waving
+#### Creating an example script to test waving
 It is recommended, to test animators and their functionality within a single unity instance, before attempting the first integration into the MOSIM Framework, if possible. For this purpose, we created a new MonoBehavior-Script ("Wave"). The Wave class requires two attributes, a reference to the animator component and a placeholder-transform to symbolize the wave-target. This dummy wave-target will be replaced in the final MMU by the target provided by the AssignInstruction method. 
 
 ```cs
@@ -668,10 +670,10 @@ For the MMU, it will be important to know when the MMU is finished playing, to b
 
 In order to run the script, add it as a component to the avatar. In addition, the script requires a dummy object. For this purpose, we create, scaled and positioned a sphere in the scene to function as a dummy target object. Once the game is started, the avatar should wave in the direction of the dummy goal when the left mouse button is pressed. 
 
-### Animation Layers
+#### Animation Layers
 Animation layers can be utilized to blend different animations, e.g. for different body parts. In this case, this functionality is not utilized. For more information on the animation layers, please consider the Unity documentation on [animation layers](https://docs.unity3d.com/Manual/AnimationLayers.html). 
 
-### Final Remarks
+#### Final Remarks
 When used as a MMU, several options have to be considered. In some cases, it might make sense to combine multiple actions within a single animation controller and expose it to MOSIM framework as a complex MMU. For example, the individual waving animations could have been exposed to the MOSIM framework and a separate custom co-simulator could have combined the animations with linear blending. However, this would have not added any value, hence the animations have been combined within Unity to create a more useful MMU. 
 
 In other cases, more fine-grained MMUs to be re-used in different contexts and combined in the co-simulator is more useful. For example, instead of using a locomotion controller to get to the target, a constraint can be imposed to ensure, that the avatar is within a certain distance to the goal. Instead of simulating the arm movement to reach to an object, only the finger animation to grasp the object can be animated. 
@@ -683,8 +685,8 @@ Another specific case denotes partial simulation and blending to and from animat
 How to properly integrate the animation to the MOSIM framework, how to enable a smooth transition and how to send partial information is discussed in the section ["MMUs in Unity"](#mmus-in-unity)
 
 
-## Additional Resources
-Unity animators are well documented. We do recommend the [Unity documentation on animation](https://docs.unity3d.com/Manual/AnimationSection.html). In addition, there are multiple youtube channels providing excellent tutorials and examples on animation, for example [Brackeys](https://www.youtube.com/channel/UCYbK_tjZ2OrIZFBvU6CCMiA) and [iHeartGameDev](https://www.youtube.com/channel/UC9uqO0ei_zOHotEWfEj72mw). 
+### Additional Resources
+Unity animators are well documented. We do recommend the Unity documentation on [animation](https://docs.unity3d.com/Manual/AnimationSection.html). In addition, there are multiple youtube channels providing excellent tutorials and examples on animation, for example [Brackeys](https://www.youtube.com/channel/UCYbK_tjZ2OrIZFBvU6CCMiA) and [iHeartGameDev](https://www.youtube.com/channel/UC9uqO0ei_zOHotEWfEj72mw). 
 
 # MMUs in Python
 
@@ -720,7 +722,7 @@ _Parameters_: `double time; MSimulationState simulationState`
 
 _Returns_: `MSimulationResult`
 
-DoStep is the central method to simulate poses. It is compatible to the Update function of the Unity game engine and performs a single simulation step for the amount of time in seconds as provided. The simulationState contains the current and initial posture, as well as all active constraints. In this method, the MMU is supposed to calculate the next pose after `time` elapsed seconds to the previous pose. The previous frames merged posture is contained in simulationState.Initial. The resulting posture should be returned with the simulation result. In this result, you can as well return events, depending on the current state of the simulation. The most important constraint is the "end" constraint, denoting the end of simulation for this MMU, e.g. when the goal is reached. For all constraints, please consider **[the MMI.thrift file](https://github.com/dfki-asr/MOSIM/blob/master/Framework-Definition/mmi.thrift#L23)**. 
+DoStep is the central method to simulate poses. It is compatible to the Update function of the Unity game engine and performs a single simulation step for the amount of time in seconds as provided. The simulationState contains the current and initial posture, as well as all active constraints. In this method, the MMU is supposed to calculate the next pose after `time` elapsed seconds to the previous pose. The previous frames merged posture is contained in simulationState.Initial. The resulting posture should be returned with the simulation result. In this result, you can as well return events, depending on the current state of the simulation. The most important constraint is the "end" constraint, denoting the end of simulation for this MMU, e.g. when the goal is reached. For all constraints, please consider the [MMI.thrift file](https://github.com/dfki-asr/MOSIM/blob/master/Framework-Definition/mmi.thrift#L23). 
 
 #### MSimulationState
 The MSimulationState contains two avatar definitions. 
