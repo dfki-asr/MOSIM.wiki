@@ -2,7 +2,10 @@
 
 The MOSIM Framework requires two parts, an installation of the framework itself and a target engine project running the framework. This document contains instructions on how to install the framework. For more information on the integration in a target engine project, please consider the other articles in this Wiki. 
 
-There are three ways to install the MOSIM framework: (i) download of the pre-compiled framework (Windows 10), (ii) compilation of the framework from source code and (iii) using docker. 
+There are three ways to install the MOSIM framework:
+1. Download the pre-compiled framework (Windows 10)
+2. Compile the framework from source code
+3. Deploy with docker
 
 ## Installation of the pre-compiled Framework
 In order to install the precompiled framework, please download the MMIEnvironment and extract the contents to a new folder (e.g. Environment). Inside the released framework, you will find the following structure:
@@ -57,7 +60,7 @@ t.b.d.
 
 ## Unity Target Engine Integration
 
-In order to integrate MOSIM into a Unity environment, the core libraries have to be included and several annotations inside the scene have to be performed. In the following article, we describe, how to perform this integration in a clean Unity environment. To run the integration, you need to have access to an MMI-Environment, e.g. by downloading and executing the precompiled version as described in [this article](). 
+In order to integrate MOSIM into a Unity environment, the core libraries have to be included and several annotations inside the scene have to be performed. In the following article, we describe, how to perform this integration in a clean Unity environment. To run the integration, you need to have access to an MMI-Environment, e.g. by downloading and executing the precompiled version as described in [section above](#installation-of-the-mosim-framework).
 
 ### Integration of the Core Framework
 
@@ -93,7 +96,7 @@ The avatar has to have at least two Mono Behaviors attached to it. One is the `M
 
 ![image](uploads/Integration/4.png)
 
-In order for our retargeting solution to transfer the motions in real time to the target avatar, a configuration file is required. As the configuration process is not yet completely stable, we recommend to start with the [example avatar]() and its [example configuration](). 
+In order for our retargeting solution to transfer the motions in real time to the target avatar, a configuration file is required. As the configuration process is not yet completely stable, we recommend to start with the example avatar under [Prefab folder](https://github.com/dfki-asr/MOSIM-Unity/tree/master/Demos/SimpleUnityDemo/Assets/MMI/Prefabs) and its [example configuration](https://github.com/dfki-asr/MOSIM-Unity/blob/master/Demos/SimpleUnityDemo/Assets/configurations/avatar.mos).
 
 ## Unreal Target Engine Integration
 t.b.d.
