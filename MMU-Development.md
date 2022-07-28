@@ -68,7 +68,7 @@ Create or open a new Unity project with version 2019.4.25f1.
 
 Ensure, that the "API Compatibility Level" is set to ".Net 4.x" in the player settings. To open the player settings, select "File" - "Build Settings" from the Unity menu and click on "Player Settings" in the build settings dialog. 
 
-![image](uploads/MMUGenerator/API_Compatibility.png)
+![PlayerSettings](https://user-images.githubusercontent.com/33396723/181526125-05f2b403-3afa-482e-bfc8-b914f54def72.png)
 
 #### Create csc.rsp file in Assets Folder
 To successfully import the MMIUnity-Core package it may be needed to include a csc.rsp file. To create it, open the text editor of your choice (Notepad++ recommended) and create a file called csc.rsp in the Assets folder of your Unity Project with the following content:
