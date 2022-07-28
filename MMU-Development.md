@@ -48,7 +48,23 @@ Unity MMUs with a working animator have to be integrated to the MOSIM Framework.
 
 # MMU Generator in Unity
 
-## Overview 
+## Overview
+The MMU Generator is a Unity package, which helps to easily develop and deploy MMUs without needing to take care of the complexity of handling Unity and C# development files. The current version of the MMU Generator is tested in Unity 2019.4.25f1. We cannot guarantee it will work with other Unity Versions. 
+
+## Setup
+
+To install the MMU Generator, one first has to clone the needed repositories. Additionally, Unity Version 2019.4.25f1 is required to be installed on the system. We recommend using Unity Hub for easier installation.
+
+### Cloning the repositories
+Note: Need MMI-Unity Core and MMU-Generator Repo. But recommended to clone the Meta Git MOSIM Repo as MMI Launcher will be needed in later testing phases.
+
+### Setup the Unity Project
+Note: Instruction set to first change API Comp level to .Net4x
+### Including the Unity package
+Note: then add the MMI Unity Core and MMU Generator Package via package manager (with screenshot). Then describe on how to create the csc.rsp file to handle ZipFileArchiveEntry error (screenshot). 
+
+`** Deprecation Warning: An updated Setup instruction can be found in the chapter (Insert Markdown to upper Chapter)**`
+## Overview
 
 The MMU Generator is a Unity package, which helps to easily develop and deploy MMUs without needing to take care about the complexity of handling Unity and C# development files. The current version of the MMU Generator is tested in Unity 2018.4.1f1. We cannot guarantee it will work with other Unity Versions. 
 
