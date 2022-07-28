@@ -74,7 +74,7 @@ Ensure, that the "API Compatibility Level" is set to ".Net 4.x" in the player se
 ### Including the Unity package
 Note: then add the MMI Unity Core and MMU Generator Package via package manager (with screenshot). Then describe on how to create the csc.rsp file to handle ZipFileArchiveEntry error (screenshot). Alternatively, one can use the git links: 'git@github.com:dfki-asr/MMIUnity-Core.git' and 'git@github.com:dfki-asr/MMU-Generator.git' via package manager install with git.
 
-`** Deprecation Warning: An updated Setup instruction can be found in the chapter (Insert Markdown to upper Chapter)**`
+`** Deprecation Warning: An updated Setup instruction can be found in the chapter above**`
 ## Overview
 
 The MMU Generator is a Unity package, which helps to easily develop and deploy MMUs without needing to take care about the complexity of handling Unity and C# development files. The current version of the MMU Generator is tested in Unity 2018.4.1f1. We cannot guarantee it will work with other Unity Versions. 
