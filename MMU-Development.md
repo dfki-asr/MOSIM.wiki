@@ -61,7 +61,7 @@ Note: Need MMI-Unity Core and MMU-Generator Repo. But recommended to clone the M
 ### Setup the Unity Project
 Note: Instruction set to first change API Comp level to .Net4x
 ### Including the Unity package
-Note: then add the MMI Unity Core and MMU Generator Package via package manager (with screenshot). Then describe on how to create the csc.rsp file to handle ZipFileArchiveEntry error (screenshot). Alternatively, one can use the git links: git@github.com:dfki-asr/MMIUnity-Core.git and git@github.com:dfki-asr/MMU-Generator.git via package manager install with git.
+Note: then add the MMI Unity Core and MMU Generator Package via package manager (with screenshot). Then describe on how to create the csc.rsp file to handle ZipFileArchiveEntry error (screenshot). Alternatively, one can use the git links: 'git@github.com:dfki-asr/MMIUnity-Core.git' and 'git@github.com:dfki-asr/MMU-Generator.git' via package manager install with git.
 
 `** Deprecation Warning: An updated Setup instruction can be found in the chapter (Insert Markdown to upper Chapter)**`
 ## Overview
