@@ -85,7 +85,24 @@ If this step is skipped, the following error might occure:
 
 
 ### Including the Unity package
-Note: then add the MMI Unity Core and MMU Generator Package via package manager (with screenshot). Then describe on how to create the csc.rsp file to handle ZipFileArchiveEntry error (screenshot). Alternatively, one can use the git links: 'git@github.com:dfki-asr/MMIUnity-Core.git' and 'git@github.com:dfki-asr/MMU-Generator.git' via package manager install with git.
+To open the Unity Package Manager navigate to the tab Window -> Package Manager. With the Package Manager it is possible to import the MMU Generator either from disk or git URL. Importing the Unity packages from disk provides the ability to implement and push additional functionality to the packages. Importing the Unity packages from git URL does not give access to modify the packages.
+
+#### Import Unity packages from disk
+With the Packet Manager open, click on the plus icon on the top left corner of the Packet Manager window. Choose to import Unity package from disk.
+![PackageManager](https://user-images.githubusercontent.com/33396723/181550646-2d7a6c18-1182-4081-8ebe-27adc360edb5.png)
+This should open the explorer, search for the folders where you cloned the MMIUnity-Core and MMU-Generator to and select the package.json files. Do this for each of the two packages.  
+
+ 
+#### Import Unity package from git URL
+With the Packet Manager open, click on the plus icon on the top left corner of the Packet Manager window. Choose to import Unity package from git URL.
+This should open a Textfield and an Add button.
+To download the MMIUnity-Core package use the following link and press the Add button: 
+> git@github.com:dfki-asr/MMIUnity-Core.git
+To download the MMU-Generator package use the following link and press the Add button: 
+> git@github.com:dfki-asr/MMU-Generator.git
+
+#### Successfully imported both packages
+Once the installation is complete, there should be a menu item "MMI" in the Unity menu and no new error messages should appear. INSERT SCREENSHOT
 
 `** Deprecation Warning: An updated Setup instruction can be found in the chapter above**`
 ## Overview
