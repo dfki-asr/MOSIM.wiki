@@ -90,7 +90,8 @@ To open the Unity Package Manager navigate to the tab Window -> Package Manager.
 #### Import Unity packages from disk
 With the Packet Manager open, click on the plus icon on the top left corner of the Packet Manager window. Choose to import Unity package from disk.
 ![PackageManager](https://user-images.githubusercontent.com/33396723/181550646-2d7a6c18-1182-4081-8ebe-27adc360edb5.png)
-This should open the explorer, search for the folders where you cloned the MMIUnity-Core and MMU-Generator to and select the package.json files. Do this for each of the two packages.  
+
+This should open the explorer, navigate to the folders where you cloned the MMIUnity-Core and MMU-Generator to and select the package.json files for each of the packages.
 
  
 #### Import Unity package from git URL
