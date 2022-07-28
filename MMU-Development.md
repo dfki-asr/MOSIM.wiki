@@ -59,9 +59,10 @@ To install the MMU Generator it is needed to clone the repositories. Additionall
 Use a git client to clone the repositories [MMIUnity-Core](https://github.com/dfki-asr/MMIUnity-Core) and [MMU-Generator](https://github.com/dfki-asr/MMU-Generator) into a folder of your choice. 
 However, we recommend to use Meta git to download the complete [MOSIM repository](https://github.com/dfki-asr/MOSIM), where the required repositories should already be included.
 
-Alternatively, one can use Unity package manager to download a package via git URL. This procedure is further described in the section [below](#Including-the-Unity-package).
+Alternatively, one can use the Unity package manager to download a package via git URL. This procedure is further described in the section [below](#Including-the-Unity-package).
 
 ### Setup the Unity Project
+Create or open a new Unity project with version 2019.4.25f1. 
 
 #### Changing the PlayerSettings
 
@@ -70,6 +71,18 @@ Ensure, that the "API Compatibility Level" is set to ".Net 4.x" in the player se
 ![image](uploads/MMUGenerator/API_Compatibility.png)
 
 #### Create csc.rsp file in Assets Folder
+To successfully import the MMIUnity-Core package it may be needed to include a csc.rsp file. To create it, open the text editor of your choice (Notepad++ recommended) and create a file called csc.rsp in the Assets folder of your Unity Project with the following content:
+
+```rsp
+
+-r:System.IO.Compression.FileSystem.dll
+-r:System.IO.Compression.dll
+
+```
+
+If this step is skipped, the following error might occure: 
+> error CS1069: The type name 'ZipArchiveEntry' could not be found in the namespace 'System.IO.Compression'. This type has been forwarded to assembly 'System.IO.Compression, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' Consider adding a reference to that assembly.
+
 
 ### Including the Unity package
 Note: then add the MMI Unity Core and MMU Generator Package via package manager (with screenshot). Then describe on how to create the csc.rsp file to handle ZipFileArchiveEntry error (screenshot). Alternatively, one can use the git links: 'git@github.com:dfki-asr/MMIUnity-Core.git' and 'git@github.com:dfki-asr/MMU-Generator.git' via package manager install with git.
@@ -175,7 +188,7 @@ The following issues are known:
 
 #### Multiple error messages during installation of the MMU Generator
 
-Please check the Unity Version of your current project (it should be 2018.4.1f1) and check the API compatibility level (it should be .Net 4x, see above). 
+Please check the Unity Version of your current project (it should be 2019.4.25f1) and check the [API compatibility level](#Changing-the-PlayerSettings) and the [csc.rsp file](#Create-csc.rsp-file-in-Assets-Folder). 
 
 
 ### There are a lot of error messages after clicking the "Setup" method
