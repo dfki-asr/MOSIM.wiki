@@ -53,13 +53,24 @@ The MMU Generator is a Unity package, which helps to easily develop and deploy M
 
 ## Setup
 
-To install the MMU Generator, one first has to clone the needed repositories. Additionally, Unity Version 2019.4.25f1 is required to be installed on the system. We recommend using Unity Hub for easier installation.
+To install the MMU Generator it is needed to clone the repositories. Additionally, Unity Version 2019.4.25f1 is required to be installed on the system. We recommend using Unity Hub for easier installation.
 
 ### Cloning the repositories
-Note: Need MMI-Unity Core and MMU-Generator Repo. But recommended to clone the Meta Git MOSIM Repo as MMI Launcher will be needed in later testing phases.
+Use a git client to clone the repositories [MMIUnity-Core](https://github.com/dfki-asr/MMIUnity-Core) and [MMU-Generator](https://github.com/dfki-asr/MMU-Generator) into a folder of your choice. 
+However, we recommend to use Meta git to download the complete [MOSIM repository](https://github.com/dfki-asr/MOSIM), where the required repositories should already be included.
+
+Alternatively, one can use Unity package manager to download a package via git URL. This procedure is further described in the section [below](#Including-the-Unity-package).
 
 ### Setup the Unity Project
-Note: Instruction set to first change API Comp level to .Net4x
+
+#### Changing the PlayerSettings
+
+Ensure, that the "API Compatibility Level" is set to ".Net 4.x" in the player settings. To open the player settings, select "File" - "Build Settings" from the Unity menu and click on "Player Settings" in the build settings dialog. 
+
+![image](uploads/MMUGenerator/API_Compatibility.png)
+
+#### Create csc.rsp file in Assets Folder
+
 ### Including the Unity package
 Note: then add the MMI Unity Core and MMU Generator Package via package manager (with screenshot). Then describe on how to create the csc.rsp file to handle ZipFileArchiveEntry error (screenshot). Alternatively, one can use the git links: 'git@github.com:dfki-asr/MMIUnity-Core.git' and 'git@github.com:dfki-asr/MMU-Generator.git' via package manager install with git.
 
