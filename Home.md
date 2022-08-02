@@ -13,6 +13,7 @@ Please follow the steps in the documentation article "[Installation of the pre-c
 
 After successfully starting the launcher, the MOSIM framework installation is complete. In order to visualize motion, however, a target engine project is required. We recommend starting with the provided example project, which is provided as part of the [MOSIM-Unity Github Project](https://github.com/dfki-asr/MOSIM-Unity/tree/master/Demos/SimpleUnityDemo). After downloading the Unity project, you can start it from the Unity-Hub or any other Unity Editor (2019). Please consider the Readme file of the Unity Demo project for more information. 
 
+For integration in your own custom Unity project, please consider the documentation article on [Target Engine Integration](https://github.com/dfki-asr/MOSIM/wiki/Deployment-and-Integration#integration-in-target-engines).
 
 <!--
 # Installing the precomompiled framework
