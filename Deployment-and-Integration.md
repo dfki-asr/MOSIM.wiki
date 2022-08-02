@@ -64,7 +64,7 @@ In order to integrate MOSIM into a Unity environment, the core libraries have to
 
 ### Integration of the Core Framework
 
-In order to integrate the core framework, please either compile or [download](https://assar.his.se/nextcloud/index.php/s/DA9DwDjEjH9WPZw) the compiled MMIUnity.TargetEngine libraries and copy them to a Plugins folder in Unity (e.g. `Assets/Plugins/MMI/`). 
+To integrate the MOSIM framework to a target engine project (a project in which you want to display the motion), please install the [MMIUnity Target Engine](https://github.com/dfki-asr/MMIUnity-TargetEngine) package. In the case of active development, we recommend first cloning the repository and then importing it to the unity project via a file path rather than directly including the package via git. This enables better debugging possibilities and the link to the git repository remains. For more information on [importing Unity packages from file sources](https://docs.unity3d.com/Manual/upm-ui-local.html) or [importing Unity packages from git repositories](https://docs.unity3d.com/Manual/upm-ui-giturl.html) please consider the respective Unity documentation. 
 
 ### Hierarchy Requirements
 
