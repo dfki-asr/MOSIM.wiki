@@ -7,7 +7,7 @@ For more information on the MOSIM project, please visit the [project page](https
 This wiki contains information on the installation, deployment, and usage of the framework, as well as some general information on its components. 
 
 # Quick-Start Guide
-For a quick start, we recommend downloading the precompiled framework for windows and the example project in Unity. Requirements for the installation are a Windows 10 operating system, admin permissions, and a Unity Editor (2019.04) installation. 
+For a quick start, we recommend downloading the precompiled framework for windows and the example project in Unity. Requirements for the installation are a Windows 10 operating system, admin permissions, and a Unity Editor (2019.4, ideally 2019.4.25f1) installation. 
 
 Please follow the steps in the documentation article "[Installation of the pre-compiled Framework](https://github.com/dfki-asr/MOSIM/wiki/Deployment-and-Integration#installation-of-the-pre-compiled-framework)" to install the MOSIM launcher, an initial set of services and MMUs. After downloading, ensure that all Dlls can be executed and enable the firewall exceptions using the provided "enableFirewall.exe" script.
 
