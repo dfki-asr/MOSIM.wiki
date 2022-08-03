@@ -1,7 +1,5 @@
 # What do I need for MMU Development? 
 
-`**Deprecation warning: This text, including the links, must be updated.**`
-
 If you want to develop MMUs, you need to prepare your system with a few tools and components. In general, you require the following three components
 
 1. **Existing MMI Environment**: The MMI Environment is required to execute the MMU and integrate it into the framework. For an easy setup, please consider using the [precompiled environment](https://github.com/dfki-asr/MOSIM/wiki/Deployment-and-Integration#installation-of-the-pre-compiled-framework)
@@ -106,41 +104,6 @@ To download the MMU-Generator package use the following link and press the Add b
 
 #### Successfully imported both packages
 Once the installation is complete, there should be a menu item "MMI" in the Unity menu and no new error messages should appear. INSERT SCREENSHOT
-
-`** Deprecation Warning: An updated Setup instruction can be found in the chapter above**`
-## Overview
-
-The MMU Generator is a Unity package, which helps to easily develop and deploy MMUs without needing to take care about the complexity of handling Unity and C# development files. The current version of the MMU Generator is tested in Unity 2018.4.1f1. We cannot guarantee it will work with other Unity Versions. 
-
-## Setup
-
-There are two options for installing the MMU Generator. One is to clone the tools repository and load the Unity project, the other approach is by importing the released Unity package in an existing project. Both approaches require Unity version 2018.4.1f1 to be already installed on the system. We recommend using the Unity Hub for easier installation. 
-
-### Cloning the Repository
-
-Use a git client to clone the repository or download it from the [Github page](https://github.com/dfki-asr/MMU-Generator). Open the Unity Hub and add the Unity Project (aka the folder "MMUGenerator") from the repository. 
-
-
-![image](uploads/MMUGenerator/AddProjectUnity.png)
-
-### Including the Unity Package
-
-Create or open a new Unity project with version 2018.4.1f1. Download the released [Unity Package](uploads/UnityPackages/MMUGenerator/MMUGeneratorPackage.unitypackage). Once the Unity project was loaded, open the import dialog from the menu in "Assets" - "Import Package" - "Custom Package". Afterwards, select the downloaded package and import all Assets. 
-
-![image](uploads/MMUGenerator/ImportPackage.png)´
-
-### Setup Unity Project
-
-Ensure, that the "API Compatibility Level" is set to ".Net 4.x" in the player settings. To open the player settings, select "File" - "Build Settings" from the Unity menu and click on "Player Settings" in the build settings dialog. 
-
-![image](uploads/MMUGenerator/API_Compatibility.png)
-
-Once the installation is complete, there should be a menu item "MMI" in the Unity menu and no new error messages should appear. 
-
-![image](uploads/MMUGenerator/MMI_Menu.png)
-
-In order to compile and deploy the MMU, you need to copy the UnityEngine.dll to the dependencies folder. We are not allowed to publish UnityEngine.dlls in Github, hence, they have to be copied on the local machine. You will be able to find the UnityEngine.dll in your Unity installation folder in `Editor\Data\Managed\UnityEngine.dll`. In Windows using the Unity Hub, for example, the full path is `C:\Program Files\Unity\Hub\Editor\2018.4.1f1\Editor\Data\Managed\UnityEngine.dll`. Please copy the UnityEngine.dll to your MMUGenerator folder in `Assets\MMUGenerator\Dependencies` and rename the file there to `UnityEngine.dllx`. 
-
 
 ## Usage
 
