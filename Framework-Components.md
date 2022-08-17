@@ -93,12 +93,11 @@ Services are used to encapsulate functionality that is required by different MMU
 
 <details>
 <summary>More Information</summary>
-There are different service interfaces, providing very specific functionality. In addition, there is a generic interface, to enable the further extension of new services without the requirement to change the core framework. 
 
-Relevant Interface Functions:
-* ...
+Services are essential to ease the implementation for the MMU developers, co-simulation, behavior execution and target engine users. Within the MMI framework, a set of fundamental services is available. The interfaces of the specific services are listed below.
 
-*** 
+In analogy to the Adapters, the services also offer a standardized description format.
+
 </details>
 
 ### Adapters 
