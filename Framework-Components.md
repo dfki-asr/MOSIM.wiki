@@ -96,9 +96,7 @@ Services are used to encapsulate functionality that is required by different MMU
 
 Services are essential to ease the implementation for the MMU developers, co-simulation, behavior execution and target engine users. Within the MMI framework, a set of fundamental services is available. The interfaces of the specific services are listed below.
 
-In analogy to the Adapters, the services also offer a standardized [description format](https://github.com/dfki-asr/MOSIM/wiki/Service-Description).
-
-Each provided service must implement and extend the [MMIServiceBase](https://github.com/dfki-asr/MOSIM/wiki/Service-Base). In particular, the base service contains a setup and a generic consume method, as outlined below.
+General information on services and service implementation can be found together with the list of [available services](https://github.com/dfki-asr/MOSIM/wiki/Services#list-of-services) on the [Services](https://github.com/dfki-asr/MOSIM/wiki/Services) page.
 
 </details>
 
