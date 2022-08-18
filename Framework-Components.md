@@ -98,7 +98,7 @@ Services are essential to ease the implementation for the MMU developers, co-sim
 
 In analogy to the Adapters, the services also offer a standardized [description format](https://github.com/dfki-asr/MOSIM/wiki/Service-Description).
 
-Each provided service must implement and extend the MMIServiceBase. In particular, the base service contains a setup and a generic consume method, as outlined below.
+Each provided service must implement and extend the [MMIServiceBase](https://github.com/dfki-asr/MOSIM/wiki/Service-Base). In particular, the base service contains a setup and a generic consume method, as outlined below.
 
 </details>
 
