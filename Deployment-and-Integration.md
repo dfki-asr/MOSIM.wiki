@@ -28,11 +28,20 @@ In order to be able to deploy the framework, you need to have the following soft
 
 The exact version of Unity should not matter, as long as the MMUs and Adapter are compiled using the same version. E.g. if the Adapter is compiled using 2019.24.1f but the MMUs are compiled with 2019.42.3f, the adapter would not be able to load the MMU. 
 
-In order to compile the framework and compile all components (Launcher, MMUs, Adapters, Services) from scratch, we recommend cloning the MOSIM meta git using for example
+In order to compile the framework and compile all components (Launcher, MMUs, Adapters, Services) from scratch, we recommend cloning the MOSIM  [meta git](https://github.com/mateodelnorte/meta). Meta can be best installed using [node.js](https://nodejs.org/en/) using the command 
+```Console
+npm i -g meta
+```
+
+Afterwards, the repositories can be cloned using for example
 ```console
 meta git clone git@github.com:dfki-asr/MOSIM.git
 ```
-This will not only clone the main deploy functionality but all of the sub-repositories as well. For more information on the repository structure, please consider reading the Readme of this project. 
+
+After cloning, it is recommended to set all paths in the `Deployment/DefaultVariables.bat` to the local system configuration and run the `Deployment/Initialize.bat` and `Deployment/git-submodules-update.bat` scripts, in order to set all variables properly and update all submodule dependencies throughout the framework. This will not only clone the main deploy functionality but all of the sub-repositories as well. For more information on the repository structure, please consider reading the Readme of this project. 
+
+To ease development, the script `Deployment/set_local_unity_packages.bat` is recommended, which changes all Unity project dependencies to be within the filesystem rather than with additionally cloned repositories. This allows for proper debugging and development of the Unity packages, but the resulting changes to the manifests should not be pushed to the remote repository. 
+
 
 To deploy the framework using the automated script, you need to provide information on your local installation of Visual Studio, Unity, and the folder, to which the MOSIM framework should be deployed. These environment variables are: 
 * MOSIM_MSBUILD: the path to your local Visual Studio MSBuild executable
