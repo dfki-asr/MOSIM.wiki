@@ -52,7 +52,7 @@ To ease installation, you can adjust the paths in ```MOSIM/Deployment/DefaultVar
 
 Meta git does not consider submodules during cloning. The "Initialize" script already takes care of the update of submodules. If you do not utilize the Initialize script, you can run ```MOSIM/Deployment/git-submodules-update.bat``` instead. 
 
-To deploy the MOSIM framework, please run ```MOSIM/Deployment/deploy.bat```. 
+To deploy the MOSIM framework, please run ```MOSIM/Deployment/deploy.bat```. It is irrelevant from which folder you run the script. 
 
 All of the deploy scripts require the CMD command prompt and do not work with Windows Powershell. 
 
