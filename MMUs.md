@@ -23,7 +23,7 @@ The ID of each instruction should be unique. However, in case of a direct-contro
 
 Properties and Constraints are used to control the MMU. Properties is a simple key-value map of strings, which is parsed by the MMU and thus depends on the MMU or the MotionType. Constraints are defined as MConstraints and provide the possibility to send information in a well-typed manner. In most of the cases, the Constraints are referred by Properties. For example in the UnityLocomotionMMU (see below), the property "Trajectory" should contain the ID of the MPathConstraint provided in the Constraints list. 
 
-
+Inside the launcher, the list of usable MMUs is presented and should contain the most up-to-date description of Properties and Constraints, which can be used to control the motion. In addition, the Name and Type of MMUs can be derived there. The MotionType is case-sensitive!
 
 ## Idle MMU
 **Idle (Pose/Idle)**
@@ -49,3 +49,4 @@ The Unity Locomotion MMU enables the Avatar to walk to a specific position or go
 
 
 ## Reach MMU
+** 
