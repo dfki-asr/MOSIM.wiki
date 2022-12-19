@@ -49,4 +49,11 @@ The Unity Locomotion MMU enables the Avatar to walk to a specific position or go
 
 
 ## Reach MMU
-** 
+**ReachMMUConcurrent (Pose/Reach)**
+Reaches towards a specific object or a specific geometric constraint. The goal hand position and rotation must be described, hence in case of a goal object it is recommended to create an new empty game object as a child as the goal object and adjust the position and rotation of this virtual game object respectively. 
+
+| Property Name | Property Semantics | Optional |
+| ---- | ---- | ---- |
+| TargetID | The id of the target location (object) or MGeometryConstraint | No |
+| Hand {Left,Right} | The hand of the reach motion | No |
+| SingleShotIK {bool} | Specifies if the ik is used once for the initial computation and blending is carried out afterwards. | Yes |
