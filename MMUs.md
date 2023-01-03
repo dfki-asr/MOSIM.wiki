@@ -35,12 +35,12 @@ The Idle MMU replays a simpel idle animation without any further constraints or 
 
 The Unity Locomotion MMU enables the Avatar to walk to a specific position or goal
 
-| Property Name | Property Semantics | Optional |
+| Property Name | Property Semantics | Required |
 | ---- | ---- | ---- |
 | TargetName | Name of the MOSIM MSceneObject (e.g. the object "WalkTarget1") | either TargetName or TargetID |
 | TargetID | Walk Target as a constraint (ID) | either TargetName or TargetID |
-| Velocity | Velocity in m/s (float with decimal point) | yes |
-| Trajectory | Trajectory as a MPathConstraint (ID) | yes |
+| Velocity | Velocity in m/s (float with decimal point) | no |
+| Trajectory | Trajectory as a MPathConstraint (ID) | no |
 
 | Constraints | Reference |
 | ---- | ---- |
@@ -52,8 +52,29 @@ The Unity Locomotion MMU enables the Avatar to walk to a specific position or go
 **ReachMMUConcurrent (Pose/Reach)**
 Reaches towards a specific object or a specific geometric constraint. The goal hand position and rotation must be described, hence in case of a goal object it is recommended to create an new empty game object as a child as the goal object and adjust the position and rotation of this virtual game object respectively. 
 
-| Property Name | Property Semantics | Optional |
+| Property Name | Property Semantics | Required |
 | ---- | ---- | ---- |
-| TargetID | The id of the target location (object) or MGeometryConstraint | No |
-| Hand {Left,Right} | The hand of the reach motion | No |
-| SingleShotIK {bool} | Specifies if the ik is used once for the initial computation and blending is carried out afterwards. | Yes |
+| TargetID | The id of the target location (object) or MGeometryConstraint | Yes |
+| Hand {Left,Right} | The hand of the reach motion | Yes |
+| SingleShotIK {bool} | Specifies if the ik is used once for the initial computation and blending is carried out afterwards. | No |
+
+
+## Grasp MMU
+*** GraspMMUSimple (Pose/Grasp)***
+Performs the grasping motion of the hand. The hand should be positioned at the correct position with for example the Reach MMU. The MMU allows to manipulate the finger joints by means of motion blending.
+
+| Property Name | Property Semantics | Required |
+| ---- | --- | --- |
+| Hand {Left, Right} | Which hand should be animated | Yes |
+| HandPose (string) | ID of the posture constraint describing the target hand pose | Yes |
+| UseGlobalCoordinates (bool) | bool whether global or wrist local coordinates should be reached (default true) | No |
+| Duration (float) | desired duration for the animation | No |
+| KeepHandPose (bool) | Specifies whether the MMU finishes once the hand pose is establish, or if the MMU continues actively holding the posture | No |
+
+
+| Constraints | Reference |
+| ---- | ---- |
+| MPostureConstraint defining the goal posture | referred with HandPose |
+
+Most important for the animation is the constrained defined at the id of the parameter "HandPose", describing the goal posture of the hand. 
+
