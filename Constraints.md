@@ -321,3 +321,50 @@ new joint_list_1 = [MJointType.RightWrist, MJointType.LeftWrist]
 
 ```
 
+# Example for different reaching positions 
+In the following examples, the x-axis is colored in red and points in the direction of the surface normal. The y-axis is colored in green and points in the direction of the hand. The z-axis is colored in blue. 
+
+The following is a proposal on how reach positions can be described with the MGeometry Constraint. 
+This is also a proposal for a project wide standard for describing the coordinate systems of an object for interaction points.
+
+As a standard procedure it is proposed to define the x-axis to point outwards the surface, and the z-axis downwards. 
+Exeption to this is the chair, as mentioned below.
+
+### Reach point on a flat surface 
+<img src="https://user-images.githubusercontent.com/3863942/210377179-a3b4cd23-8517-4ef9-854f-502efa275a8b.PNG" width="400px" />
+<img src="https://user-images.githubusercontent.com/3863942/210377233-5e0f7b9a-c482-42ca-aee8-e05afc28e60c.PNG" width="400px" />
+
+
+As depicted in the image, this demonstrates the placement of an MGeometryConstraint on a flat surface (e.g. side of a box). 
+* The ParentToConstraint has the box transform as its parent id and provides a local transformation within the coordinate system of the box to place the constraint on the center of the boxes side surface with the x-axis pointing to the surface normal as depicted in the image. 
+* The translation constraint has boundaries (x,y,z) of [0,0], [-side_y/2, +side_y/2], [-side_z/2, + side_z/2]
+* The rotation constraint has boundaries (x,y,z) of [-inf, +inf], [0, 0], [0, 0]. 
+
+This means, that any part of the surface can be reached from any direction. 
+
+## Reach point on a cylindrical surface
+<img src="https://user-images.githubusercontent.com/3863942/210377289-dd15f202-3ca7-472a-b08b-7fe3d6cb5b69.png" width="400px" />
+
+As depicted in the image, this demonstrates the placement of an MGeometryConstraint on a cylindrical surface (e.g. metal bar). * The ParentToConstraint places the constraint at the end of the handle with the z axis pointing along the axis of the cylinder as depicted in the image. 
+* The translation constraint has boundaries (x,y,z) of [+radius_x, + radius_x], [+radius_y, +radius_y], [0, lenght]
+* The rotation constraint has boundaries (x,y,z) of [0, 0], [0, 0], [-inf, +inf]
+
+Thus, the cylinder can be reached on any point on the surface at any rotation around the axis of the cylinder. 
+
+## Reach a specific point on a tool
+<img src="https://user-images.githubusercontent.com/3863942/210377409-acdd40f0-ee7b-48f6-8dd8-bc23f88b5300.PNG" width="400px" />
+
+As depicted in the image, this demonstrates the specific placement of an MGeometryConstraint on a tool, which requires a very strict orientation of the hand. 
+* The ParentToConstraint places the constraint at the right point on the tool handle with the x axis pointing to the normal of the surface and the y axis pointing to the front of the tool. 
+* The translation constraint has boundaries [0,0], [0,0], [0,0]
+* The rotation constraint has boundaries [0,0], [0,0], [0,0]
+
+Thus, the constraint has to be matched exactly. 
+
+## Seating point and dorsum point on a chair
+<img src="https://user-images.githubusercontent.com/3863942/210377491-dbd1e2be-3e6f-4b74-bec5-43c8c536bc31.PNG" width="400px" />
+
+* The ParentToConstraint places the constraint at the seating point of the chair with the x axis pointing upwards of the surface and the y axis pointing to the front of the chair. This is the also the direction of the thights while sitting.
+* The translation constraint has boundaries [0,0], [-side_y/2, +side_y/2], [-side_z/2, + side_z/2]
+* The rotation constraint has boundaries [-90,90], [0,0], [0,0]
+
