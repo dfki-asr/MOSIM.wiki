@@ -4,6 +4,7 @@ About MOSIM:
 * [Framework Components](https://github.com/dfki-asr/MOSIM/wiki/Framework-Components)
 * [Modular Motion Units (MMUs)](https://github.com/dfki-asr/MOSIM/wiki/MMUs)
 * [Services](https://github.com/dfki-asr/MOSIM/wiki/Services)
+* [Constraints](https://github.com/dfki-asr/MOSIM/wiki/Constraints)
 
 Tutorials
 * [Deployment and Integration](https://github.com/dfki-asr/MOSIM/wiki/Deployment-and-Integration)
