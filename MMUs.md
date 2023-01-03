@@ -74,7 +74,15 @@ Performs the grasping motion of the hand. The hand should be positioned at the c
 
 | Constraints | Reference |
 | ---- | ---- |
-| MPostureConstraint defining the goal posture | referred with HandPose |
+| [MPostureConstraint](https://github.com/dfki-asr/MOSIM/wiki/Constraints#posture-constraint) defining the goal posture | referred with HandPose |
 
-Most important for the animation is the constrained defined at the id of the parameter "HandPose", describing the goal posture of the hand. 
+Most important for the animation is the constrained defined at the id of the parameter "HandPose", describing the goal posture of the hand. The constraint only utilizes the set of joint constraints for the finger tips and wrist: 
+
+Exemplary finger-tips of the left hand: MJointType.LeftIndexTip, MJointType.LeftLittleTip, MJointType.LeftMiddleTip, MJointType.LeftRingTip, MJointType.LeftThumbTip, MJointType.LeftWrist. 
+
+In case of the UseGlobalCoordinates set to true, you must provide the constraint for the LeftWrist. Fingers, which do not have a corresponding finger tip constraint will not be animated. 
+
+For more information, please consider the [implementation of the MMU](https://github.com/dfki-asr/MOSIM-CSharp/blob/master/MMUs/GraspMMUSimple/GraspMMUSimpleImpl.cs). 
+
+
 
