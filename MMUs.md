@@ -60,7 +60,7 @@ Reaches towards a specific object or a specific geometric constraint. The goal h
 
 
 ## Grasp MMU
-*** GraspMMUSimple (Pose/Grasp)***
+**GraspMMUSimple (Pose/Grasp)**
 Performs the grasping motion of the hand. The hand should be positioned at the correct position with for example the Reach MMU. The MMU allows to manipulate the finger joints by means of motion blending.
 
 | Property Name | Property Semantics | Required |
