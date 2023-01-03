@@ -99,11 +99,11 @@ Enumerate type for choosing a translation constraint type.
 
 BOX: Box that is orientated along the xyz-axes.
 
-![cube](uploads/81fdee845094a28cc670819f75d68376/cube.png)
+![cube](https://user-images.githubusercontent.com/3863942/210375519-1099b77b-0fd9-412f-82be-b83cce6e41b8.png)
 
 ELLIPSOID: Ellipsoid that is orientated along the xyz-axes.
 
-![ellipsoid02](uploads/b6d1364b9babb0c485af741ccea6cba5/ellipsoid02.gif)
+![ellipsoid02](https://user-images.githubusercontent.com/3863942/210375562-a30448fb-d466-4b5c-aa95-588ad52acf6e.gif)
 
 | &lt;&lt;enum&gt;&gt; <br /> MTranslationConstraintType |
 | ------ |
