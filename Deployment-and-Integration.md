@@ -72,7 +72,7 @@ In the folders Docker/Dockerimages and Docker/Scripts you can find ReadMe.md fil
 
 The Docker images were tested in a Windows and Linux environment.
 
-For now the Docker images are started with script located in Docker/Scripts/Windows and Docker/Scripts/Linux, respectively.
+For now the Docker images are started with scripts located in Docker/Scripts/Windows and Docker/Scripts/Linux, respectively.
 
 # Integration in Target Engines
 
