@@ -63,7 +63,16 @@ All of the deploy scripts require the CMD command prompt and do not work with Wi
 There are several ways to deploy only parts of the project. By running the central `deploy.bat` script with a parameter ```-m [Language]```, individual sub-repositories can be deployed. In addition, each of the MOSIM repositories has its own deployment procedure with additional settings. 
 
 ## Deployment using Docker
-t.b.d.
+
+Docker images for the MOSIM Framework are available at Docker Hub (https://hub.docker.com/) in repository "mosim01" (without quotes).
+
+There you can find Docker images for all components of the MOSIM Framewok and for all services except the Unity IK service.
+
+In the folders Docker/Dockerimages and Docker/Scripts you can find ReadMe.md files which give brief descriptions on how to create, use and manage the Docker images.
+
+The Docker images were tested in a Windows and Linux environment.
+
+For now the Docker images are started with script located in Docker/Scripts/Windows and Docker/Scripts/Linux, respectively.
 
 # Integration in Target Engines
 
