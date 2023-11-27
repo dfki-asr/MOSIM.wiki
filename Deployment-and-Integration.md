@@ -64,15 +64,9 @@ There are several ways to deploy only parts of the project. By running the centr
 
 ## Deployment using Docker
 
-Docker images for the MOSIM Framework are available at Docker Hub (https://hub.docker.com/) in repository "mosim01" (without quotes).
+Docker images for the MOSIM Framework are available at Docker Hub (https://hub.docker.com/repository/docker/mosim01/mosim-v3/).
 
-There you can find Docker images for all components of the MOSIM Framewok and for all services except the Unity IK service.
-
-In the folders Docker/Dockerimages and Docker/Scripts you can find ReadMe.md files which give brief descriptions on how to create, use and manage the Docker images.
-
-The Docker images were tested in a Windows and Linux environment.
-
-For now the Docker images are started with scripts located in Docker/Scripts/Windows and Docker/Scripts/Linux, respectively.
+Further information on the images and how to use them can be found on the overview page of the repository.
 
 # Integration in Target Engines
 
